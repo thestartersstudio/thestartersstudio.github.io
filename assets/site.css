@@ -661,6 +661,7 @@ img {
   width: 68px;
   height: 68px;
   border-radius: 16px;
+  object-fit: cover;
   flex-shrink: 0;
   display: block;
 }
