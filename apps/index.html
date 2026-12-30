@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps - The Starters Studio</title>
+  <meta name="description" content="Mobile games and applications built and maintained by The Starters Studio." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+        <span class="brand-mark-wrap">
+          <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">THE STARTERS</span>
+          <span class="brand-sub">STUDIO</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/apps" class="active">Apps</a>
+          <a href="/services">Services</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </nav>
+        <a href="/apps" class="nav-cta">Explore Apps</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="/apps" class="active">Apps</a>
+      <a href="/services">Services</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/apps" class="mobile-cta">Explore Apps</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Apps</h1>
+        <p>Mobile games and applications we design, build, and maintain.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-tabs" role="tablist" aria-label="Filter apps by category">
+          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-filter="games" role="tab" aria-selected="false">Games</button>
+          <button type="button" class="filter-tab" data-filter="utilities" role="tab" aria-selected="false">Productivity &amp; Utilities</button>
+        </div>
+
+        <div class="app-showcase-list">
+          <article class="app-showcase app-item" id="mobile-game" data-category="games">
+            <div class="app-showcase-main">
+              <div class="app-showcase-top">
+                <svg class="app-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="72" height="72" rx="18" fill="url(#slideGradApps)" />
+                  <rect x="13" y="13" width="21" height="21" rx="6" fill="#FFFFFF" />
+                  <rect x="38" y="13" width="21" height="21" rx="6" fill="#93C5FD" fill-opacity="0.92" />
+                  <rect x="13" y="38" width="21" height="21" rx="6" fill="#102A43" />
+                  <rect x="39" y="39" width="19" height="19" rx="5.5" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4" />
+                  <defs>
+                    <linearGradient id="slideGradApps" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2563EB" />
+                      <stop offset="1" stop-color="#1D4ED8" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <div class="app-showcase-meta">
+                  <h3 class="app-showcase-name" data-app-name>Slide Out</h3>
+                  <div class="app-badge-row">
+                    <span class="app-badge">Puzzle Game</span>
+                    <span class="app-badge app-badge-teal">Offline Pass &amp; Play</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="app-showcase-desc">
+                A crisp local pass-and-play puzzle game crafted for quick matches with friends or solo practice. Personalize your board with piece styles, sizes, surface themes, sound, and haptic feedback. All stored locally on your device.
+              </p>
+
+              <ul class="app-features" aria-label="Highlights">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  No account needed
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  Custom pieces &amp; themes
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  Offline ready
+                </li>
+              </ul>
+            </div>
+
+            <div class="app-showcase-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.thestartersstudio.slideout"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="store-btn"
+                data-play-store
+                aria-label="Get Slide Out on Google Play"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a1.996 1.996 0 0 1-.61-1.44V3.254c0-.56.23-1.069.609-1.44zm11.24 11.243l2.63 2.63-11.09 6.322 8.46-8.952zm3.748-1.912a1.33 1.33 0 0 1 0 2.31l-2.16 1.232-2.86-2.86 2.86-2.86 2.16 1.232v-.054zM6.39 1.991l11.09 6.322-2.63 2.63-8.46-8.952z"/>
+                </svg>
+                <span class="store-btn-text">
+                  <span class="store-btn-sub">Get it on</span>
+                  <span class="store-btn-title">Google Play</span>
+                </span>
+              </a>
+
+              <span class="store-btn store-btn-disabled" aria-disabled="true" aria-label="App Store link not available yet">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.12 1.79-.98 2.84 1.04.08 2.1-.53 2.74-1.3z"/>
+                </svg>
+                <span class="store-btn-text">
+                  <span class="store-btn-sub">Coming soon on</span>
+                  <span class="store-btn-title">App Store</span>
+                </span>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          No apps published in this category yet. Check back soon or explore all apps.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+            <span class="brand-mark-wrap">
+              <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">THE STARTERS</span>
+              <span class="brand-sub">STUDIO</span>
+            </span>
+          </a>
+          <p>Building mobile games, productivity and utility apps, and digital services.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/apps">Apps</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 The Starters Studio. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

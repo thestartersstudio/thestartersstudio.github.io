@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - The Starters Studio</title>
+  <meta name="description" content="Reach out to The Starters Studio for service inquiries, product support, or studio partnerships." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+        <span class="brand-mark-wrap">
+          <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">THE STARTERS</span>
+          <span class="brand-sub">STUDIO</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/apps">Apps</a>
+          <a href="/services">Services</a>
+          <a href="/about">About</a>
+          <a href="/contact" class="active">Contact</a>
+        </nav>
+        <a href="/apps" class="nav-cta">Explore Apps</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="/apps">Apps</a>
+      <a href="/services">Services</a>
+      <a href="/about">About</a>
+      <a href="/contact" class="active">Contact</a>
+      <a href="/apps" class="mobile-cta">Explore Apps</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>Reach out for service inquiries, product support, or studio partnerships.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div class="form-card">
+          <form class="form-grid" id="contactForm">
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic">
+                <option value="Service Inquiry">Service Inquiry</option>
+                <option value="App Support / Bug Report">App Support / Bug Report</option>
+                <option value="Partnership / General">Partnership / General</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+
+            <div class="field" id="appField" hidden>
+              <label for="app">App</label>
+              <select id="app" name="app">
+                <option value="Studio Mobile Game" data-app-name>Studio Mobile Game</option>
+                <option value="Other Studio App">Other Studio App</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="How can we help?"></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            Your message has been received. We will respond via email shortly.
+          </div>
+        </div>
+
+        <aside class="info-card">
+          <h3>Direct Channels</h3>
+          <div class="info-item">
+            <strong>General &amp; Services</strong>
+            <a href="mailto:thestartersstudio@gmail.com" data-contact-email>thestartersstudio@gmail.com</a>
+          </div>
+          <div class="info-item">
+            <strong>App Support</strong>
+            <a href="mailto:thestartersstudio@gmail.com" data-support-email>thestartersstudio@gmail.com</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+            <span class="brand-mark-wrap">
+              <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">THE STARTERS</span>
+              <span class="brand-sub">STUDIO</span>
+            </span>
+          </a>
+          <p>Building mobile games, productivity and utility apps, and digital services.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/apps">Apps</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 The Starters Studio. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

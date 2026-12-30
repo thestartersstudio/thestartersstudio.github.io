@@ -3,1042 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Starters Studio - Mobile Games &amp; Interactive Apps</title>
-  <meta name="description" content="The Starters Studio creates playful mobile games and thoughtful interactive apps for Android and iOS." />
-  <meta name="theme-color" content="#1864e0" />
-
-  <!-- Open Graph / Social Sharing -->
+  <title>The Starters Studio - Games, Tools &amp; Digital Services</title>
+  <meta name="description" content="The Starters Studio is an umbrella brand crafting mobile games, everyday productivity and utility apps, and tailored digital services." />
+  <meta name="theme-color" content="#2563eb" />
   <meta property="og:title" content="The Starters Studio" />
-  <meta property="og:description" content="Playful mobile games &amp; thoughtful interactive apps for Android and iOS." />
+  <meta property="og:description" content="Games, tools, and services built to start strong." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thestartersstudio.github.io/" />
   <meta property="og:image" content="https://thestartersstudio.github.io/assets/logo-horizontal.png" />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/logo-mark.png" />
-
-  <style>
-    :root {
-      --bg: #f7f9fc;
-      --surface: #ffffff;
-      --surface-muted: #eef2f7;
-      --ink: #102a43;
-      --ink-secondary: #486581;
-      --ink-tertiary: #627d98;
-      --border: #d9e2ec;
-      --border-strong: #bcccdc;
-      --accent: #1864e0;
-      --accent-hover: #1351b8;
-      --accent-soft: #ebf2fe;
-      --sky-soft: #e0f2fe;
-      --sky-ink: #0369a1;
-      --emerald-soft: #ecfdf5;
-      --emerald-ink: #047857;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --shadow-sm: 0 1px 2px rgba(16, 42, 67, 0.05);
-      --shadow-md: 0 10px 28px -12px rgba(16, 42, 67, 0.1), 0 4px 12px -4px rgba(16, 42, 67, 0.04);
-      --shadow-lg: 0 20px 44px -16px rgba(24, 100, 224, 0.18), 0 8px 20px -8px rgba(16, 42, 67, 0.08);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --max-w: 1040px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(24, 100, 224, 0.07) 0%, transparent 42%),
-        radial-gradient(circle at 88% 6%, rgba(16, 42, 67, 0.05) 0%, transparent 38%),
-        var(--bg);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: clip;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(247, 249, 252, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(217, 226, 236, 0.8);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .brand-mark-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    .brand-mark {
-      height: 40px;
-      width: auto;
-      display: block;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      line-height: 1;
-      padding-top: 3px;
-    }
-
-    .brand-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--ink);
-    }
-
-    .brand-sub {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-links a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      padding: 8px 14px;
-      border-radius: 999px;
-      transition: color 0.18s ease, background 0.18s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-      background: rgba(16, 42, 67, 0.06);
-    }
-
-    .nav-links a.nav-cta {
-      color: #fff;
-      background: var(--ink);
-      margin-left: 6px;
-    }
-
-    .nav-links a.nav-cta:hover {
-      background: var(--accent);
-    }
-
-    /* Sections - single consistent vertical rhythm (no double-stacked padding) */
-    .hero {
-      padding-top: 64px;
-      padding-bottom: 64px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      align-items: center;
-      gap: 48px;
-    }
-
-    .hero > * {
-      min-width: 0;
-    }
-
-    .band {
-      padding-top: 0;
-      padding-bottom: 64px;
-      scroll-margin-top: 84px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(24, 100, 224, 0.18);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(1.95rem, 5.2vw, 3.45rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-    }
-
-    .hero h1 span.highlight {
-      background: linear-gradient(135deg, var(--accent) 0%, #2563eb 55%, #0ea5e9 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-copy {
-      margin: 0 0 30px;
-      font-size: 1.1rem;
-      color: var(--ink-secondary);
-      max-width: 520px;
-      line-height: 1.65;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.96rem;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 16px -6px rgba(24, 100, 224, 0.55);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      box-shadow: 0 10px 22px -6px rgba(24, 100, 224, 0.6);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-      background: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    /* Hero mobile illustration */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .phone-illustration {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      display: block;
-      border-radius: 28px;
-      mix-blend-mode: multiply;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .phone-illustration:hover {
-      transform: translateY(-4px);
-    }
-
-    /* Section Headers */
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(1.65rem, 3vw, 2.15rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    .section-sub {
-      margin: 6px 0 0;
-      color: var(--ink-secondary);
-      font-size: 1rem;
-      max-width: 520px;
-    }
-
-    /* Apps Grid */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px 32px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .app-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .app-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .app-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .app-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 10px 20px -8px rgba(24, 100, 224, 0.35);
-      display: block;
-    }
-
-    .app-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .app-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .app-name {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.01em;
-    }
-
-    .badge-live {
-      background: var(--emerald-soft);
-      color: var(--emerald-ink);
-    }
-
-    .badge-neutral {
-      background: var(--surface-muted);
-      color: var(--ink-secondary);
-    }
-
-    .badge-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge-sky {
-      background: var(--sky-soft);
-      color: var(--sky-ink);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .app-desc {
-      margin: 14px 0 0;
-      color: var(--ink-secondary);
-      font-size: 0.96rem;
-      line-height: 1.6;
-      max-width: 640px;
-    }
-
-    .app-features {
-      list-style: none;
-      margin: 14px 0 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-    }
-
-    .app-features li {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .app-features svg {
-      width: 15px;
-      height: 15px;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .app-footer {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    /* Official-style Store Buttons */
-    .store-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      background: var(--ink);
-      color: #fff;
-      border: 1px solid transparent;
-      min-width: 178px;
-      transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 4px 12px -4px rgba(16, 42, 67, 0.25);
-    }
-
-    .store-btn:hover {
-      background: var(--accent);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px -6px rgba(24, 100, 224, 0.45);
-    }
-
-    .store-btn:active {
-      transform: translateY(0);
-    }
-
-    .store-btn svg {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-    }
-
-    .store-btn-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-      text-align: left;
-    }
-
-    .store-btn-sub {
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .store-btn-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .store-btn-disabled {
-      background: var(--surface-muted);
-      color: var(--ink-tertiary);
-      border: 1px solid var(--border);
-      box-shadow: none;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    /* Coming soon card */
-    .soon-card {
-      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-muted) 100%);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .soon-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .soon-card h3 {
-      margin: 16px 0 8px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .soon-card p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-    }
-
-    .soon-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      transition: gap 0.16s ease;
-    }
-
-    .soon-link:hover {
-      gap: 10px;
-    }
-
-    /* Principles */
-    .principles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .principle-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .principle-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    .icon-blue { background: var(--accent-soft); color: var(--accent); }
-    .icon-navy { background: var(--surface-muted); color: var(--ink); }
-    .icon-emerald { background: var(--emerald-soft); color: var(--emerald-ink); }
-
-    .principle-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .principle-card p {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-    }
-
-    /* Contact banner */
-    .contact-card {
-      background:
-        radial-gradient(circle at 88% 12%, rgba(24, 100, 224, 0.45) 0%, transparent 48%),
-        radial-gradient(circle at 10% 95%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
-        #102a43;
-      color: #fff;
-      border-radius: var(--radius-lg);
-      padding: 44px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      box-shadow: 0 24px 48px -18px rgba(16, 42, 67, 0.42);
-    }
-
-    .contact-card h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.6rem, 3vw, 2.05rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-    }
-
-    .contact-card p {
-      margin: 0;
-      color: #bcccdc;
-      font-size: 1rem;
-      max-width: 480px;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .btn-white {
-      background: #fff;
-      color: #102a43;
-    }
-
-    .btn-white:hover {
-      background: #f0f4f8;
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost-dark {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .btn-ghost-dark:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.36);
-    }
-
-    /* Footer */
-    .site-footer {
-      padding: 28px 0 36px;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 0.9rem;
-      color: var(--ink-tertiary);
-    }
-
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .footer-brand .brand-mark {
-      height: 32px;
-    }
-
-    .footer-brand .brand-text {
-      padding-top: 2px;
-    }
-
-    .footer-brand .brand-title {
-      font-size: 13.5px;
-    }
-
-    .footer-brand .brand-sub {
-      font-size: 8.5px;
-      letter-spacing: 0.22em;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--ink-secondary);
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 44px;
-        padding-bottom: 48px;
-        gap: 32px;
-      }
-
-      .band {
-        padding-top: 0;
-        padding-bottom: 48px;
-      }
-
-      .hero-visual {
-        justify-content: center;
-      }
-
-      .phone-illustration {
-        max-width: 300px;
-      }
-
-      .app-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-
-      .app-footer {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        padding-top: 18px;
-        border-top: 1px solid var(--border);
-      }
-
-      .app-footer .store-btn {
-        flex: 1 1 180px;
-      }
-
-      .principles-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 36px 28px;
-        gap: 24px;
-      }
-
-      .contact-actions {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .container {
-        padding: 0 16px;
-      }
-
-      .nav {
-        height: 62px;
-        gap: 10px;
-      }
-
-      .brand-lockup {
-        gap: 8px;
-      }
-
-      .brand-mark {
-        height: 32px;
-      }
-
-      .brand-text {
-        padding-top: 2px;
-      }
-
-      .brand-title {
-        font-size: 13.5px;
-        letter-spacing: 0.02em;
-      }
-
-      .brand-sub {
-        font-size: 8.5px;
-        letter-spacing: 0.18em;
-      }
-
-      .nav-links {
-        gap: 2px;
-      }
-
-      .nav-links a {
-        font-size: 0.84rem;
-        padding: 6px 10px;
-      }
-
-      .nav-links a.nav-cta {
-        margin-left: 2px;
-        padding: 7px 12px;
-      }
-
-      .nav-links a.hide-sm {
-        display: none;
-      }
-
-      .hero {
-        padding-top: 32px;
-        padding-bottom: 40px;
-        gap: 28px;
-        text-align: left;
-      }
-
-      .hero-copy {
-        font-size: 1rem;
-        margin-bottom: 24px;
-      }
-
-      .phone-illustration {
-        max-width: 260px;
-      }
-
-      .app-card {
-        padding: 22px 20px;
-      }
-
-      .app-top {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .app-features {
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .app-footer {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .app-footer .store-btn {
-        flex: none;
-        width: 100%;
-        justify-content: center;
-      }
-
-      .contact-card {
-        padding: 28px 20px;
-        border-radius: var(--radius-md);
-      }
-
-      .hero-actions {
-        width: 100%;
-      }
-
-      .hero-actions .btn,
-      .contact-actions .btn {
-        width: 100%;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-
-      .footer-brand {
-        flex-wrap: wrap;
-        gap: 8px 12px;
-      }
-
-      .footer-links {
-        gap: 12px 18px;
-      }
-    }
-
-    /* Dark mode support */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #08121f;
-        --surface: #0f1d30;
-        --surface-muted: #162840;
-        --ink: #f0f4f8;
-        --ink-secondary: #9fb3c8;
-        --ink-tertiary: #829ab1;
-        --border: #1e334d;
-        --border-strong: #2d4a6b;
-        --accent: #5b9bff;
-        --accent-hover: #3b82f6;
-        --accent-soft: rgba(24, 100, 224, 0.2);
-        --sky-soft: rgba(14, 165, 233, 0.16);
-        --sky-ink: #7dd3fc;
-        --emerald-soft: rgba(16, 185, 129, 0.16);
-        --emerald-ink: #34d399;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-        --shadow-md: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
-        --shadow-lg: 0 22px 45px -15px rgba(24, 100, 224, 0.3);
-      }
-
-      body {
-        background:
-          radial-gradient(circle at 12% 0%, rgba(24, 100, 224, 0.18) 0%, transparent 42%),
-          radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.1) 0%, transparent 38%),
-          var(--bg);
-      }
-
-      .site-header {
-        background: rgba(8, 18, 31, 0.82);
-        border-bottom-color: rgba(30, 51, 77, 0.85);
-      }
-
-      /* Keep the deep-navy star mark clearly visible in dark mode */
-      .brand-mark-wrap {
-        background: #ffffff;
-        padding: 3px;
-        border-radius: 8px;
-      }
-
-      .nav-links a:hover {
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .nav-links a.nav-cta {
-        color: #08121f;
-        background: #f0f4f8;
-      }
-
-      .nav-links a.nav-cta:hover {
-        background: #ffffff;
-      }
-
-      .btn-primary {
-        background: #1864e0;
-        color: #ffffff;
-      }
-
-      .btn-primary:hover {
-        background: #1351b8;
-      }
-
-      .btn-secondary:hover {
-        background: #162840;
-      }
-
-      .store-btn {
-        background: #f0f4f8;
-        color: #102a43;
-      }
-
-      .store-btn:hover {
-        background: #1864e0;
-        color: #ffffff;
-      }
-
-      .store-btn-disabled {
-        background: var(--surface-muted);
-        color: var(--ink-tertiary);
-        border-color: var(--border);
-      }
-
-      .contact-card {
-        border: 1px solid #243b53;
-      }
-
-      .phone-illustration {
-        mix-blend-mode: normal;
-      }
-    }
-  </style>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/logo-mark.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a href="#" class="brand-lockup" aria-label="The Starters Studio home">
+      <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
         <span class="brand-mark-wrap">
-          <img src="assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+          <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
         </span>
         <span class="brand-text">
           <span class="brand-title">THE STARTERS</span>
@@ -1046,197 +28,288 @@
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#apps">Apps</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/apps">Apps</a>
+          <a href="/services">Services</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </nav>
+        <a href="/apps" class="nav-cta">Explore Apps</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
     </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="/apps">Apps</a>
+      <a href="/services">Services</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/apps" class="mobile-cta">Explore Apps</a>
+    </nav>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="container hero">
-      <div>
-        <h1>Thoughtful mobile apps &amp; <span class="highlight">engaging games.</span></h1>
-        <p class="hero-copy">
-          We design and build clean, reliable mobile experiences across games, utilities, and productivity tools, crafted to feel intuitive from the first tap.
-        </p>
-        <div class="hero-actions">
-          <a href="#apps" class="btn btn-primary">
-            Explore Apps
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    <!-- Section 1.1: Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Games, tools, and services built to start strong.</h1>
+          <p class="hero-sub">
+            We craft mobile games, everyday productivity and utility apps, and tailored digital services.
+          </p>
+          <div class="hero-actions">
+            <a href="/apps" class="btn btn-primary">Explore Apps</a>
+            <a href="/services" class="btn btn-secondary">Our Services</a>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <img
-          src="assets/hero-phone.jpg"
-          alt="Smartphone showing mobile apps and games by The Starters Studio"
-          class="phone-illustration"
-        />
+        <div class="hero-visual" aria-hidden="true">
+          <img
+            src="/assets/hero-phone.jpg"
+            alt="Mobile games and applications by The Starters Studio"
+            class="hero-phone"
+          />
+        </div>
       </div>
     </section>
 
-    <!-- Our Apps -->
-    <section id="apps" class="container band">
-      <div class="section-head">
-        <div>
-          <div class="section-label">Our Apps</div>
-          <h2 class="section-title">Games, utilities &amp; everyday apps</h2>
-          <p class="section-sub">Explore what we build and download our releases from the app stores.</p>
+    <!-- Section 1.2: Our Work -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Work</div>
+          <h2 class="section-title">Featured products &amp; releases.</h2>
+          <p class="section-sub">
+            Mobile games, practical utilities, and digital products engineered with clean design and reliable performance.
+          </p>
         </div>
-      </div>
 
-      <div class="apps-grid">
-        <!-- Slide Out -->
-        <article class="app-card">
-          <div class="app-main">
-            <div class="app-top">
-              <svg class="app-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect width="72" height="72" rx="18" fill="url(#slideGrad)" />
-                <rect x="13" y="13" width="21" height="21" rx="6" fill="#FFFFFF" />
-                <rect x="38" y="13" width="21" height="21" rx="6" fill="#93C5FD" fill-opacity="0.92" />
-                <rect x="13" y="38" width="21" height="21" rx="6" fill="#102A43" />
-                <rect x="39" y="39" width="19" height="19" rx="5.5" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4" />
-                <defs>
-                  <linearGradient id="slideGrad" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#2B7BF0" />
-                    <stop offset="1" stop-color="#1864E0" />
-                  </linearGradient>
-                </defs>
-              </svg>
+        <div class="app-showcase-list">
+          <article class="app-showcase">
+            <div class="app-showcase-main">
+              <div class="app-showcase-top">
+                <svg class="app-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="72" height="72" rx="18" fill="url(#slideGradHome)" />
+                  <rect x="13" y="13" width="21" height="21" rx="6" fill="#FFFFFF" />
+                  <rect x="38" y="13" width="21" height="21" rx="6" fill="#93C5FD" fill-opacity="0.92" />
+                  <rect x="13" y="38" width="21" height="21" rx="6" fill="#102A43" />
+                  <rect x="39" y="39" width="19" height="19" rx="5.5" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4" />
+                  <defs>
+                    <linearGradient id="slideGradHome" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2563EB" />
+                      <stop offset="1" stop-color="#1D4ED8" />
+                    </linearGradient>
+                  </defs>
+                </svg>
 
-              <div class="app-meta">
-                <div class="app-title-row">
-                  <h3 class="app-name">Slide Out</h3>
-                </div>
-                <div class="badge-row">
-                  <span class="badge badge-accent">Puzzle Game</span>
-                  <span class="badge badge-sky">Offline Pass &amp; Play</span>
+                <div class="app-showcase-meta">
+                  <h3 class="app-showcase-name" data-app-name>Slide Out</h3>
+                  <div class="app-badge-row">
+                    <span class="app-badge">Puzzle Game</span>
+                    <span class="app-badge app-badge-teal">Offline Pass &amp; Play</span>
+                  </div>
                 </div>
               </div>
+
+              <p class="app-showcase-desc">
+                A crisp local pass-and-play puzzle game crafted for quick matches with friends or solo practice. Personalize your board with piece styles, sizes, surface themes, sound, and haptic feedback. All stored locally on your device.
+              </p>
+
+              <ul class="app-features" aria-label="Highlights">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  No account needed
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  Custom pieces &amp; themes
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  Offline ready
+                </li>
+              </ul>
             </div>
 
-            <p class="app-desc">
-              A crisp local pass-and-play puzzle game crafted for quick matches with friends or solo practice. Personalize your board with piece styles, sizes, surface themes, sound, and haptic feedback. All stored locally on your device.
-            </p>
+            <div class="app-showcase-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.thestartersstudio.slideout"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="store-btn"
+                data-play-store
+                aria-label="Get Slide Out on Google Play"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a1.996 1.996 0 0 1-.61-1.44V3.254c0-.56.23-1.069.609-1.44zm11.24 11.243l2.63 2.63-11.09 6.322 8.46-8.952zm3.748-1.912a1.33 1.33 0 0 1 0 2.31l-2.16 1.232-2.86-2.86 2.86-2.86 2.16 1.232v-.054zM6.39 1.991l11.09 6.322-2.63 2.63-8.46-8.952z"/>
+                </svg>
+                <span class="store-btn-text">
+                  <span class="store-btn-sub">Get it on</span>
+                  <span class="store-btn-title">Google Play</span>
+                </span>
+              </a>
 
-            <ul class="app-features" aria-label="Highlights">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                No account needed
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                Custom pieces &amp; themes
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                Offline ready
-              </li>
-            </ul>
-          </div>
-
-          <div class="app-footer">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.thestartersstudio.slideout"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="store-btn"
-              aria-label="Get Slide Out on Google Play"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.996 1.996 0 0 1-.61-1.44V3.254c0-.56.23-1.069.609-1.44zm11.24 11.243l2.63 2.63-11.09 6.322 8.46-8.952zm3.748-1.912a1.33 1.33 0 0 1 0 2.31l-2.16 1.232-2.86-2.86 2.86-2.86 2.16 1.232v-.054zM6.39 1.991l11.09 6.322-2.63 2.63-8.46-8.952z"/>
-              </svg>
-              <span class="store-btn-text">
-                <span class="store-btn-sub">Get it on</span>
-                <span class="store-btn-title">Google Play</span>
+              <span class="store-btn store-btn-disabled" aria-disabled="true" aria-label="App Store link not available yet">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.12 1.79-.98 2.84 1.04.08 2.1-.53 2.74-1.3z"/>
+                </svg>
+                <span class="store-btn-text">
+                  <span class="store-btn-sub">Coming soon on</span>
+                  <span class="store-btn-title">App Store</span>
+                </span>
               </span>
-            </a>
-
-            <span
-              class="store-btn store-btn-disabled"
-              aria-disabled="true"
-              aria-label="App Store link not available yet"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.12 1.79-.98 2.84 1.04.08 2.1-.53 2.74-1.3z"/>
-              </svg>
-              <span class="store-btn-text">
-                <span class="store-btn-sub">Coming soon on</span>
-                <span class="store-btn-title">App Store</span>
-              </span>
-            </span>
-          </div>
-        </article>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="container band">
-      <div class="contact-card">
-        <div>
-          <h2>Questions, feedback, or support?</h2>
-          <p>Reach out anytime for help with one of our apps, privacy questions, bug reports, or collaboration inquiries.</p>
+    <!-- Section 1.3: Studio Pillars -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">STUDIO PILLARS</div>
+          <h2 class="section-title">One studio across products and services.</h2>
         </div>
-        <div class="contact-actions">
-          <a href="mailto:thestartersstudio@gmail.com" class="btn btn-white">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            Email Us
-          </a>
-          <button type="button" class="btn btn-ghost-dark" id="copyEmailBtn" data-email="thestartersstudio@gmail.com">
-            Copy Email
-          </button>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="pillar-bar"></div>
+              <h3>Mobile Games</h3>
+              <p style="margin-top: 10px;">
+                Crisp, replayable mobile games shaped by clear geometry, responsive controls, and adjustable play modes.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="pillar-bar pillar-bar-teal"></div>
+              <h3>Productivity &amp; Utility Apps</h3>
+              <p style="margin-top: 10px;">
+                Focused tools engineered to keep daily tasks fast, structured, and easy to navigate.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="pillar-bar pillar-bar-navy"></div>
+              <h3>Digital Services &amp; Solutions</h3>
+              <p style="margin-top: 10px;">
+                End-to-end software and product delivery - from interface systems and app releases to connected studio ventures.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.4: Studio Workflow -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HOW WE WORK</div>
+          <h2 class="section-title">Built with structure at every stage.</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <span class="step-num">01</span>
+              <h3>Concept &amp; Structure</h3>
+              <p style="margin-top: 10px;">
+                Sharp product scope, clean visual hierarchy, and reliable architecture from day one.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="step-num">02</span>
+              <h3>Precision Iteration</h3>
+              <p style="margin-top: 10px;">
+                Tight build cycles focused on usability, edge cases, and smooth device performance.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="step-num">03</span>
+              <h3>Store &amp; Service Delivery</h3>
+              <p style="margin-top: 10px;">
+                Release-ready builds, clear documentation, and ongoing support across every launch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Bottom CTA Band -->
+    <section class="section-tight" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Start a conversation</h2>
+            <p>Explore our products, review our service capabilities, or connect with us directly.</p>
+          </div>
+          <div class="cta-band-actions">
+            <a href="/contact" class="btn btn-white">Connect With Us</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#" class="brand-lockup" aria-label="The Starters Studio home">
-          <span class="brand-mark-wrap">
-            <img src="assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
-          </span>
-          <span class="brand-text">
-            <span class="brand-title">THE STARTERS</span>
-            <span class="brand-sub">STUDIO</span>
-          </span>
-        </a>
-        <span>&copy; 2026 All rights reserved.</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+            <span class="brand-mark-wrap">
+              <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">THE STARTERS</span>
+              <span class="brand-sub">STUDIO</span>
+            </span>
+          </a>
+          <p>Building mobile games, productivity and utility apps, and digital services.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/apps">Apps</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Use</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#apps">Apps</a>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms">Terms of Use</a>
+
+      <div class="footer-bottom">
+        &copy; 2026 The Starters Studio. All rights reserved.
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const btn = document.getElementById('copyEmailBtn');
-      if (!btn) return;
-      const defaultLabel = btn.textContent;
-      let timer;
-
-      btn.addEventListener('click', async function () {
-        const email = btn.getAttribute('data-email');
-        try {
-          await navigator.clipboard.writeText(email);
-          btn.textContent = 'Copied!';
-        } catch (err) {
-          btn.textContent = email;
-        }
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          btn.textContent = defaultLabel;
-        }, 2200);
-      });
-    })();
-  </script>
+  <script src="/assets/config.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>
