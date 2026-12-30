@@ -89,8 +89,62 @@
 
     contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      contactForm.hidden = true;
-      if (successBox) successBox.classList.add('visible');
+      const topic = topicSelect ? topicSelect.value : 'General Inquiry';
+      const name = (document.getElementById('name')?.value || '').trim();
+      const email = (document.getElementById('email')?.value || '').trim();
+      const app = (document.getElementById('app')?.value || '').trim();
+      const message = (document.getElementById('message')?.value || '').trim();
+
+      const recipient =
+        topic === 'App Support / Bug Report'
+          ? cfg.SUPPORT_EMAIL || cfg.CONTACT_EMAIL
+          : cfg.CONTACT_EMAIL;
+
+      const subject =
+        topic === 'App Support / Bug Report' && app
+          ? `${topic} - ${app}`
+          : `${topic} - ${name || 'Website Inquiry'}`;
+
+      const lines = [
+        `Topic: ${topic}`,
+        ...(topic === 'App Support / Bug Report' && app ? [`App: ${app}`] : []),
+        `Name: ${name}`,
+        `Email: ${email}`,
+        '',
+        'Message:',
+        message
+      ];
+      const bodyText = lines.join('\n');
+
+      const mailto =
+        `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+      const copyBtn = document.getElementById('copyMessageBtn');
+      if (copyBtn) {
+        copyBtn.onclick = async function () {
+          try {
+            await navigator.clipboard.writeText(`To: ${recipient}\nSubject: ${subject}\n\n${bodyText}`);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy Message';
+            }, 2200);
+          } catch (err) {
+            copyBtn.textContent = recipient;
+          }
+        };
+      }
+
+      if (successBox) {
+        successBox.classList.add('visible');
+      }
+
+      // Trigger mailto via temporary anchor click (more reliable across browsers)
+      const tempLink = document.createElement('a');
+      tempLink.href = mailto;
+      tempLink.style.display = 'none';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
     });
   }
 })();
