@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data - The Starters Studio</title>
+  <meta name="description" content="Request deletion of your account and associated data for apps published by The Starters Studio." />
+  <meta name="theme-color" content="#1864e0" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/assets/legal.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+        <span class="brand-mark-wrap">
+          <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">THE STARTERS</span>
+          <span class="brand-sub">STUDIO</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="/" class="hide-sm">Home</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/delete-account" class="active">Delete Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <div class="doc-eyebrow">Privacy &amp; Data Control</div>
+      <h1>Request Deletion of Your Account and Data</h1>
+      <div class="doc-meta">
+        <div>
+          <strong>Developer / Publisher</strong>
+          The Starters Studio (operated by Khayti Bhut)
+        </div>
+        <div>
+          <strong>Privacy Contact</strong>
+          <a href="mailto:thestartersstudio@gmail.com">thestartersstudio@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="doc-card">
+      <div class="info-box">
+        <strong>Which apps use this page?</strong>
+        This page applies only to The Starters Studio apps that support account creation. Most of our apps do not require an account and have no server-side account to delete. Local app data can usually be cleared through your device's app settings or by uninstalling the app.
+      </div>
+
+      <p>
+        The Starters Studio respects your ability to control your account and personal information.
+      </p>
+      <p>
+        If you created an account in one of our apps, you can request deletion using the form or contact method on this page. You do not need to reinstall the app to submit a request.
+      </p>
+
+      <h2>Submit a Deletion Request</h2>
+      <p>Please provide:</p>
+      <ul>
+        <li>The name of the app.</li>
+        <li>The email address or account identifier associated with your account.</li>
+        <li>Any additional information reasonably necessary to locate the account.</li>
+      </ul>
+
+      <form class="form-card" id="deletionForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="appName">App Name</label>
+            <input id="appName" name="appName" type="text" required placeholder="e.g., Enter the app name" />
+          </div>
+          <div class="field">
+            <label for="accountEmail">Account Email or Identifier</label>
+            <input id="accountEmail" name="accountEmail" type="text" required placeholder="e.g., you@example.com or username" />
+            <div class="field-hint">Do <strong>not</strong> enter or send your password.</div>
+          </div>
+          <div class="field">
+            <label for="notes">Additional Details (Optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any extra details to help us locate your account"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn">Prepare Deletion Request Email</button>
+          </div>
+        </div>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+
+      <p>
+        Prefer email directly? Send your request to
+        <a href="mailto:thestartersstudio@gmail.com?subject=Account%20Deletion%20Request">thestartersstudio@gmail.com</a>.
+        We may ask for reasonable information to verify that you control the account. <strong>Never send passwords.</strong>
+      </p>
+
+      <h2>What Will Be Deleted</h2>
+      <p>
+        After verifying and completing an eligible request, we will delete your app account and associated personal data (such as profile details, saved account records, and user-generated content tied to the account) that we are not legally required or permitted to retain.
+      </p>
+
+      <h2>What May Be Retained</h2>
+      <p>
+        Certain limited information may be retained where necessary for legal compliance, security, fraud prevention, accounting, or dispute resolution. Retained information is kept only for as long as required for those purposes and is not used for unrelated activities.
+      </p>
+
+      <h2>Processing Time and Status</h2>
+      <p>
+        We will acknowledge and process eligible requests within a reasonable timeframe and in accordance with applicable law. We will follow up by email if we need additional information to verify your request or if any data must be retained for a permitted reason.
+      </p>
+
+      <h2>Subscriptions and Payments</h2>
+      <p>
+        Deleting an app account may not automatically cancel a subscription purchased through Google Play or another payment provider. Please separately review and cancel active subscriptions through the relevant payment provider where necessary.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="brand-lockup" aria-label="The Starters Studio home">
+          <span class="brand-mark-wrap">
+            <img src="/assets/logo-mark.png" alt="The Starters Studio" class="brand-mark" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">THE STARTERS</span>
+            <span class="brand-sub">STUDIO</span>
+          </span>
+        </a>
+        <span>&copy; 2026 All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('deletionForm');
+      const status = document.getElementById('formStatus');
+      if (!form) return;
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const appName = document.getElementById('appName').value.trim();
+        const accountEmail = document.getElementById('accountEmail').value.trim();
+        const notes = document.getElementById('notes').value.trim();
+
+        const subject = `Account Deletion Request - ${appName}`;
+        const lines = [
+          'Hello The Starters Studio,',
+          '',
+          'I would like to request deletion of my account and associated data.',
+          '',
+          `App Name: ${appName}`,
+          `Account Email / Identifier: ${accountEmail}`,
+        ];
+        if (notes) {
+          lines.push(`Additional Details: ${notes}`);
+        }
+        lines.push('', 'Thank you.');
+
+        const mailto = `mailto:thestartersstudio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        window.location.href = mailto;
+        if (status) {
+          status.textContent = 'Opening your email app with a pre-filled deletion request. If it does not open, email thestartersstudio@gmail.com directly.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
