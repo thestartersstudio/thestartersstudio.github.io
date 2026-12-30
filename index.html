@@ -53,6 +53,7 @@
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     body {
@@ -65,6 +66,7 @@
         var(--bg);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: clip;
     }
 
     a {
@@ -175,15 +177,21 @@
 
     /* Sections - single consistent vertical rhythm (no double-stacked padding) */
     .hero {
-      padding: 64px 0 64px;
+      padding-top: 64px;
+      padding-bottom: 64px;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       align-items: center;
       gap: 48px;
     }
 
+    .hero > * {
+      min-width: 0;
+    }
+
     .band {
-      padding: 0 0 64px;
+      padding-top: 0;
+      padding-bottom: 64px;
       scroll-margin-top: 84px;
     }
 
@@ -212,7 +220,7 @@
 
     .hero h1 {
       margin: 0 0 18px;
-      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      font-size: clamp(1.95rem, 5.2vw, 3.45rem);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.035em;
@@ -284,65 +292,25 @@
       transform: translateY(-1px);
     }
 
-    /* Hero decorative board - matched to navy & royal blue brand palette */
+    /* Hero mobile illustration */
     .hero-visual {
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    .tile-board {
-      position: relative;
-      width: 268px;
-      height: 268px;
-      padding: 18px;
-      border-radius: 32px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 12px;
-      transform: rotate(-3deg);
+    .phone-illustration {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+      mix-blend-mode: multiply;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .tile-board:hover {
-      transform: rotate(0deg) translateY(-4px);
-    }
-
-    .tile {
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      user-select: none;
-    }
-
-    .tile-blue {
-      background: linear-gradient(145deg, #2b7bf0, #1864e0);
-      color: #fff;
-      box-shadow: 0 6px 14px -4px rgba(24, 100, 224, 0.45);
-    }
-
-    .tile-navy {
-      background: linear-gradient(145deg, #1b3b5a, #102a43);
-      color: #fff;
-      box-shadow: 0 6px 14px -4px rgba(16, 42, 67, 0.4);
-    }
-
-    .tile-soft {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .tile-empty {
-      background: var(--surface-muted);
-      border: 2px dashed var(--border-strong);
+    .phone-illustration:hover {
+      transform: translateY(-4px);
     }
 
     /* Section Headers */
@@ -381,22 +349,26 @@
     /* Apps Grid */
     .apps-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 20px;
-      align-items: stretch;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
     .app-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 32px;
+      padding: 28px 32px;
       box-shadow: var(--shadow-md);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 32px;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-main {
+      flex: 1;
+      min-width: 0;
     }
 
     .app-card:hover {
@@ -479,43 +451,44 @@
     }
 
     .app-desc {
-      margin: 18px 0 0;
+      margin: 14px 0 0;
       color: var(--ink-secondary);
-      font-size: 0.98rem;
-      line-height: 1.65;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      max-width: 640px;
     }
 
-    .app-highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .highlight-chip {
-      background: var(--surface-muted);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .highlight-chip span {
-      display: block;
-      font-size: 0.74rem;
+    .app-features {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 0.86rem;
       font-weight: 500;
-      color: var(--ink-tertiary);
-      margin-top: 2px;
+      color: var(--ink-secondary);
+    }
+
+    .app-features li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-features svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .app-footer {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     /* Official-style Store Buttons */
@@ -793,28 +766,40 @@
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 48px 0 48px;
-        gap: 36px;
+        padding-top: 44px;
+        padding-bottom: 48px;
+        gap: 32px;
       }
 
       .band {
-        padding: 0 0 48px;
+        padding-top: 0;
+        padding-bottom: 48px;
       }
 
       .hero-visual {
-        justify-content: flex-start;
+        justify-content: center;
       }
 
-      .tile-board {
-        width: 224px;
-        height: 224px;
-        padding: 14px;
-        border-radius: 26px;
-        gap: 10px;
+      .phone-illustration {
+        max-width: 300px;
       }
 
-      .apps-grid {
-        grid-template-columns: 1fr;
+      .app-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .app-footer {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+
+      .app-footer .store-btn {
+        flex: 1 1 180px;
       }
 
       .principles-grid {
@@ -825,16 +810,82 @@
         flex-direction: column;
         align-items: flex-start;
         padding: 36px 28px;
+        gap: 24px;
+      }
+
+      .contact-actions {
+        width: 100%;
       }
     }
 
     @media (max-width: 560px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav {
+        height: 62px;
+        gap: 10px;
+      }
+
+      .brand-lockup {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        height: 32px;
+      }
+
+      .brand-text {
+        padding-top: 2px;
+      }
+
+      .brand-title {
+        font-size: 13.5px;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-sub {
+        font-size: 8.5px;
+        letter-spacing: 0.18em;
+      }
+
+      .nav-links {
+        gap: 2px;
+      }
+
+      .nav-links a {
+        font-size: 0.84rem;
+        padding: 6px 10px;
+      }
+
+      .nav-links a.nav-cta {
+        margin-left: 2px;
+        padding: 7px 12px;
+      }
+
       .nav-links a.hide-sm {
         display: none;
       }
 
-      .app-card, .soon-card {
-        padding: 24px;
+      .hero {
+        padding-top: 32px;
+        padding-bottom: 40px;
+        gap: 28px;
+        text-align: left;
+      }
+
+      .hero-copy {
+        font-size: 1rem;
+        margin-bottom: 24px;
+      }
+
+      .phone-illustration {
+        max-width: 260px;
+      }
+
+      .app-card {
+        padding: 22px 20px;
       }
 
       .app-top {
@@ -842,18 +893,49 @@
         gap: 14px;
       }
 
-      .app-highlights {
-        grid-template-columns: 1fr;
+      .app-features {
+        flex-direction: column;
+        gap: 6px;
       }
 
-      .store-btn {
+      .app-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .app-footer .store-btn {
+        flex: none;
         width: 100%;
         justify-content: center;
+      }
+
+      .contact-card {
+        padding: 28px 20px;
+        border-radius: var(--radius-md);
+      }
+
+      .hero-actions {
+        width: 100%;
       }
 
       .hero-actions .btn,
       .contact-actions .btn {
         width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .footer-brand {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+
+      .footer-links {
+        gap: 12px 18px;
       }
     }
 
@@ -944,6 +1026,10 @@
       .contact-card {
         border: 1px solid #243b53;
       }
+
+      .phone-illustration {
+        mix-blend-mode: normal;
+      }
     }
   </style>
 </head>
@@ -962,7 +1048,6 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#apps">Apps</a>
-        <a href="#about" class="hide-sm">About</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
@@ -972,13 +1057,9 @@
     <!-- Hero -->
     <section class="container hero">
       <div>
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Independent App Studio
-        </div>
-        <h1>Playful mobile games &amp; <span class="highlight">thoughtful apps.</span></h1>
+        <h1>Thoughtful mobile apps &amp; <span class="highlight">engaging games.</span></h1>
         <p class="hero-copy">
-          We design and publish clean, tactile mobile experiences for Android and iOS, built to be picked up in seconds and enjoyed offline, without accounts or clutter.
+          We design and build clean, reliable mobile experiences across games, utilities, and productivity tools, crafted to feel intuitive from the first tap.
         </p>
         <div class="hero-actions">
           <a href="#apps" class="btn btn-primary">
@@ -990,34 +1071,28 @@
       </div>
 
       <div class="hero-visual" aria-hidden="true">
-        <div class="tile-board">
-          <div class="tile tile-blue">S</div>
-          <div class="tile tile-soft">L</div>
-          <div class="tile tile-navy">I</div>
-          <div class="tile tile-navy">D</div>
-          <div class="tile tile-empty"></div>
-          <div class="tile tile-blue">E</div>
-          <div class="tile tile-soft">O</div>
-          <div class="tile tile-blue">U</div>
-          <div class="tile tile-navy">T</div>
-        </div>
+        <img
+          src="assets/hero-phone.jpg"
+          alt="Smartphone showing mobile apps and games by The Starters Studio"
+          class="phone-illustration"
+        />
       </div>
     </section>
 
-    <!-- Published Apps -->
+    <!-- Our Apps -->
     <section id="apps" class="container band">
       <div class="section-head">
         <div>
-          <div class="section-label">Published Apps</div>
-          <h2 class="section-title">Made for everyday play</h2>
-          <p class="section-sub">Explore our live releases across Android and iOS.</p>
+          <div class="section-label">Our Apps</div>
+          <h2 class="section-title">Games, utilities &amp; everyday apps</h2>
+          <p class="section-sub">Explore what we build and download our releases from the app stores.</p>
         </div>
       </div>
 
       <div class="apps-grid">
         <!-- Slide Out -->
         <article class="app-card">
-          <div>
+          <div class="app-main">
             <div class="app-top">
               <svg class="app-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect width="72" height="72" rx="18" fill="url(#slideGrad)" />
@@ -1036,11 +1111,9 @@
               <div class="app-meta">
                 <div class="app-title-row">
                   <h3 class="app-name">Slide Out</h3>
-                  <span class="badge badge-live">● Published</span>
                 </div>
                 <div class="badge-row">
                   <span class="badge badge-accent">Puzzle Game</span>
-                  <span class="badge badge-neutral">Android &amp; iOS</span>
                   <span class="badge badge-sky">Offline Pass &amp; Play</span>
                 </div>
               </div>
@@ -1050,20 +1123,20 @@
               A crisp local pass-and-play puzzle game crafted for quick matches with friends or solo practice. Personalize your board with piece styles, sizes, surface themes, sound, and haptic feedback. All stored locally on your device.
             </p>
 
-            <div class="app-highlights">
-              <div class="highlight-chip">
-                No Account
-                <span>Jump right in &amp; play</span>
-              </div>
-              <div class="highlight-chip">
-                Custom Themes
-                <span>Pieces, sizes &amp; boards</span>
-              </div>
-              <div class="highlight-chip">
-                Offline Ready
-                <span>Works anywhere</span>
-              </div>
-            </div>
+            <ul class="app-features" aria-label="Highlights">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                No account needed
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Custom pieces &amp; themes
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Offline ready
+              </li>
+            </ul>
           </div>
 
           <div class="app-footer">
@@ -1098,60 +1171,6 @@
             </span>
           </div>
         </article>
-
-        <!-- Coming soon -->
-        <aside class="soon-card">
-          <div>
-            <div class="soon-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            </div>
-            <h3>More on the way</h3>
-            <p>
-              We're actively building our next set of lightweight mobile games and interactive utilities. Every new release and privacy policy will live right here.
-            </p>
-          </div>
-          <a href="mailto:thestartersstudio@gmail.com?subject=App%20Idea%20or%20Feedback" class="soon-link">
-            Share feedback or an idea
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <!-- About / Principles -->
-    <section id="about" class="container band">
-      <div class="section-head">
-        <div>
-          <div class="section-label">How We Build</div>
-          <h2 class="section-title">Simple, respectful software</h2>
-          <p class="section-sub">A few core principles behind every app from The Starters Studio.</p>
-        </div>
-      </div>
-
-      <div class="principles-grid">
-        <div class="principle-card">
-          <div class="principle-icon icon-blue" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <h3>Pick Up &amp; Play</h3>
-          <p>Clean interfaces and fast load times mean less tapping through menus and more time enjoying the app.</p>
-        </div>
-
-        <div class="principle-card">
-          <div class="principle-icon icon-navy" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
-          </div>
-          <h3>Offline-First</h3>
-          <p>Designed to work smoothly on the go, with your settings and preferences kept locally on your device.</p>
-        </div>
-
-        <div class="principle-card">
-          <div class="principle-icon icon-emerald" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>Clear Privacy</h3>
-          <p>No required accounts or sign-ups, and plain-language privacy policies published for every app we ship.</p>
-        </div>
       </div>
     </section>
 
